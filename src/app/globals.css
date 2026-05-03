@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   MALL OF AMERICA — INTERACTIVE SALES DECK
+   Global Styles — Mann Sharma
+   ============================================ */
+
+@layer base {
+  :root {
+    --gold: #C8A951;
+    --gold-light: #FFD966;
+    --gold-dark: #8A6F17;
+    --midnight: #0A0C14;
+    --midnight-light: #1A1F30;
+    --cream: #F5F0E8;
+    --champagne: #F7E7CE;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--midnight);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(200, 169, 81, 0.3);
+    color: var(--cream);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--midnight);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-light);
+  }
+}
+
+@layer components {
+  /* Luxury Button */
+  .btn-luxury {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-[0.2em] uppercase overflow-hidden transition-all duration-500;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--midnight);
+    border: none;
+    letter-spacing: 0.2em;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-luxury:hover::before {
+    left: 100%;
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(200, 169, 81, 0.4);
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-[0.2em] uppercase transition-all duration-500;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--midnight);
+    box-shadow: 0 10px 40px rgba(200, 169, 81, 0.3);
+  }
+
+  /* Glass Card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(200, 169, 81, 0.15);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(200, 169, 81, 0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(200, 169, 81, 0.1);
+  }
+
+  /* Section Divider */
+  .section-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* Gold Text Gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #FFD966 0%, #C8A951 50%, #8A6F17 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated Counter */
+  .stat-number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Video Overlay */
+  .video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 20, 0.3) 0%,
+      rgba(10, 12, 20, 0.1) 30%,
+      rgba(10, 12, 20, 0.1) 70%,
+      rgba(10, 12, 20, 0.8) 100%
+    );
+  }
+
+  /* Parallax Container */
+  .parallax-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Navigation Active Indicator */
+  .nav-indicator {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    transition: all 0.3s ease;
+  }
+
+  .nav-indicator.active {
+    height: 24px;
+    border-radius: 2px;
+  }
+
+  /* Luxury Line Animation */
+  .luxury-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .luxury-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .luxury-line:hover::after {
+    width: 100%;
+  }
+
+  /* Noise Texture Overlay */
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Cinematic Bars */
+  .cinematic-bars::before,
+  .cinematic-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8%;
+    background: var(--midnight);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .cinematic-bars::before { top: 0; }
+  .cinematic-bars::after { bottom: 0; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .mask-fade-edges {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom cursor for interactive elements */
+@media (hover: hover) {
+  .cursor-luxury {
+    cursor: none;
+  }
+}
+
+/* Responsive typography scale */
+@media (max-width: 640px) {
+  html { font-size: 14px; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  html { font-size: 15px; }
+}
+
+@media (min-width: 1025px) {
+  html { font-size: 16px; }
+}
